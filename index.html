@@ -4,168 +4,280 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Atchaya Traders</title>
+<title>Atchaya Traders | Electrical Store</title>
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-  background: #f3f5f8;
-  color: #222;
+    background: #f5f7fb;
+    color: #172033;
 }
 
 header {
-  background: #142b43;
-  color: white;
-  text-align: center;
-  padding: 25px 10px;
+    background: #0b1220;
+    color: white;
+    padding: 20px 8%;
 }
 
-header h1 {
-  font-size: 30px;
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
-header p {
-  margin-top: 8px;
-  color: #cbd8e6;
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #fbbf24;
 }
 
-.cart-bar {
-  background: white;
-  padding: 15px;
-  text-align: center;
-  position: sticky;
-  top: 0;
-  box-shadow: 0 2px 8px #ddd;
-  z-index: 10;
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
 }
 
-.cart-bar button {
-  background: #142b43;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 6px;
-  cursor: pointer;
+nav a:hover {
+    color: #fbbf24;
 }
 
-h2 {
-  text-align: center;
-  margin: 25px;
+.hero {
+    background: linear-gradient(120deg, #111827, #1e3a8a);
+    color: white;
+    padding: 85px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 65px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #fbbf24;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #dbeafe;
+}
+
+.hero img {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px #0005;
+}
+
+.btn {
+    display: inline-block;
+    background: #fbbf24;
+    color: #111827;
+    text-decoration: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    background: #f59e0b;
+}
+
+.details {
+    padding: 45px 8%;
+    background: white;
+}
+
+.details h2 {
+    margin-bottom: 20px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.detail-card {
+    padding: 25px;
+    border-radius: 12px;
+    background: #f5f7fb;
+    border: 1px solid #e5e7eb;
+}
+
+.detail-card h3 {
+    margin-bottom: 10px;
+    color: #1e3a8a;
 }
 
 .products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-  padding: 20px;
-  max-width: 1100px;
-  margin: auto;
+    padding: 60px 8%;
+}
+
+.products h2 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    outline: none;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.search-box:focus {
+    border-color: #2563eb;
+}
+
+.categories {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.categories button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 30px;
+    background: #e5e7eb;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.categories button:hover,
+.categories button.active {
+    background: #1e3a8a;
+    color: white;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
 }
 
 .product {
-  background: white;
-  padding: 22px;
-  border-radius: 12px;
-  text-align: center;
-  box-shadow: 0 3px 12px #ddd;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #00000008;
+    transition: 0.3s;
 }
 
-.product .emoji {
-  font-size: 55px;
-  margin-bottom: 12px;
+.product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px #00000012;
 }
 
-.product h3 {
-  margin-bottom: 10px;
+.product img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    background: #e5e7eb;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-info h3 {
+    margin-bottom: 8px;
+}
+
+.product-info p {
+    color: #64748b;
+    font-size: 14px;
 }
 
 .price {
-  color: #16834a;
-  font-size: 21px;
-  font-weight: bold;
-  margin-bottom: 15px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #1e3a8a;
+    margin: 15px 0;
 }
 
-button {
-  cursor: pointer;
+.order-btn {
+    display: block;
+    background: #16a34a;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
 }
 
-.add-btn {
-  background: #16834a;
-  color: white;
-  border: none;
-  padding: 11px 20px;
-  border-radius: 7px;
-  width: 100%;
-  font-weight: bold;
+.order-btn:hover {
+    background: #15803d;
 }
 
-.add-btn:hover {
-  background: #106638;
-}
-
-.cart {
-  background: white;
-  max-width: 750px;
-  margin: 25px auto;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px #ddd;
-}
-
-.cart-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 0;
-  border-bottom: 1px solid #ddd;
-}
-
-.qty button {
-  padding: 5px 10px;
-  margin: 3px;
-  border: none;
-  background: #142b43;
-  color: white;
-  border-radius: 4px;
-}
-
-.total {
-  text-align: right;
-  font-size: 22px;
-  font-weight: bold;
-  margin-top: 20px;
-}
-
-.checkout {
-  background: #16834a;
-  color: white;
-  border: none;
-  width: 100%;
-  padding: 14px;
-  margin-top: 20px;
-  border-radius: 7px;
-  font-size: 17px;
+.empty {
+    text-align: center;
+    grid-column: 1 / -1;
+    padding: 40px;
+    color: #64748b;
 }
 
 footer {
-  background: #142b43;
-  color: white;
-  text-align: center;
-  padding: 20px;
-  margin-top: 30px;
+    background: #0b1220;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
 }
 
-@media(max-width: 500px) {
-  header h1 { font-size: 24px; }
-  .cart { margin: 15px; }
+footer p {
+    margin: 8px;
+    color: #cbd5e1;
+}
+
+@media (max-width: 600px) {
+    nav {
+        justify-content: center;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    .hero {
+        padding: 50px 6%;
+    }
+
+    .details, .products {
+        padding: 40px 6%;
+    }
 }
 </style>
 </head>
@@ -173,152 +285,209 @@ footer {
 <body>
 
 <header>
-  <h1>ATCHAYA TRADERS</h1>
-  <p>Welcome to Our Online Shopping Store</p>
+    <nav>
+        <div class="logo">⚡ ATCHAYA TRADERS</div>
+        <div>
+            <a href="#home">Home</a>
+            <a href="#details">Shop</a>
+            <a href="#products">Products</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
 </header>
 
-<div class="cart-bar">
-  🛒 My Cart: <span id="cartCount">0</span> Items
-  <button onclick="document.getElementById('cart').scrollIntoView()">
-    View Cart
-  </button>
-</div>
+<section class="hero" id="home">
+    <div>
+        <h1>Power Your Home<br>With <span>Quality.</span></h1>
+        <p>
+            Welcome to Atchaya Traders.<br>
+            Your trusted shop for electrical products.<br>
+            Quality products. Affordable prices.
+        </p>
+        <a href="#products" class="btn">Explore Products →</a>
+    </div>
 
-<h2>Our Products</h2>
+    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80"
+         alt="Electrical equipment">
+</section>
 
-<div class="products" id="products"></div>
+<section class="details" id="details">
+    <h2>🏪 Shop Details</h2>
 
-<div class="cart" id="cart">
-  <h2>🛒 Shopping Cart</h2>
-  <div id="cartItems">Your cart is empty.</div>
-  <div class="total">
-    Total: ₹<span id="total">0</span>
-  </div>
-  <button class="checkout" onclick="checkout()">
-    Order on WhatsApp
-  </button>
-</div>
+    <div class="details-grid">
 
-<footer>
-  <h3>ATCHAYA TRADERS</h3>
-  <p>Thank You for Shopping With Us!</p>
+        <div class="detail-card">
+            <h3>⚡ Shop Name</h3>
+            <p>Atchaya Traders</p>
+        </div>
+
+        <div class="detail-card">
+            <h3>📍 Location</h3>
+            <p>Enter your shop address here</p>
+        </div>
+
+        <div class="detail-card">
+            <h3>📞 Contact</h3>
+            <p>Enter your phone number here</p>
+        </div>
+
+        <div class="detail-card">
+            <h3>🛒 Products</h3>
+            <p>Fans, LED Lights, Pipes, Wires & More</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="products" id="products">
+
+    <h2>Our Products</h2>
+    <p class="subtitle">Explore our electrical products</p>
+
+    <input type="text" id="search"
+           class="search-box"
+           placeholder="🔍 Search fans, LEDs, pipes..."
+           oninput="displayProducts()">
+
+    <div class="categories">
+        <button class="active" onclick="filterCategory('All',this)">All</button>
+        <button onclick="filterCategory('Fans',this)">Fans</button>
+        <button onclick="filterCategory('LED',this)">LED Lights</button>
+        <button onclick="filterCategory('Pipes',this)">Pipes</button>
+        <button onclick="filterCategory('Wires',this)">Wires</button>
+        <button onclick="filterCategory('Switches',this)">Switches</button>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+
+</section>
+
+<footer id="contact">
+    <h2>⚡ ATCHAYA TRADERS</h2>
+    <p>Quality Electrical Products for Every Home</p>
+    <p>Contact us for product enquiries and orders.</p>
+    <p>© 2026 Atchaya Traders | All Rights Reserved</p>
 </footer>
 
 <script>
+
 const products = [
-  {id: 1, name: "Pipe", price: 1000, emoji: "🔧"},
-  {id: 2, name: "Blub", price: 120, emoji: "💡"},
-  {id: 3, name: "Motor", price: 6500, emoji: "⚙️"},
-  {id: 4, name: "L Pou", price: 120, emoji: "🔌"},
-  {id: 5, name: "Fan", price: 1500, emoji: "🌀"},
-  {id: 6, name: "Colour LEDs", price: 250, emoji: "🌈"}
+    {
+        name: "Ceiling Fan",
+        category: "Fans",
+        price: "₹2,500",
+        image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+        name: "Table Fan",
+        category: "Fans",
+        price: "₹1,800",
+        image: "https://images.unsplash.com/photo-1584820927498-cfe5c8f6f9c2?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+        name: "LED Bulb",
+        category: "LED",
+        price: "₹150",
+        image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+        name: "LED Panel Light",
+        category: "LED",
+        price: "₹450",
+        image: "https://images.unsplash.com/photo-1558008258-3256797b43f3?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+        name: "Electrical PVC Pipe",
+        category: "Pipes",
+        price: "₹120",
+        image: "https://images.unsplash.com/photo-1605733160314-4fc7dac4bb4b?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+        name: "Electrical Wire",
+        category: "Wires",
+        price: "₹900",
+        image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+        name: "Switch Board",
+        category: "Switches",
+        price: "₹250",
+        image: "https://images.unsplash.com/photo-1558008258-3256797b43f3?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+        name: "LED Tube Light",
+        category: "LED",
+        price: "₹300",
+        image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=80"
+    }
 ];
 
-let cart = [];
+let selectedCategory = "All";
 
-function showProducts() {
-  document.getElementById("products").innerHTML =
-    products.map(p => `
-      <div class="product">
-        <div class="emoji">${p.emoji}</div>
-        <h3>${p.name}</h3>
-        <div class="price">₹${p.price.toLocaleString("en-IN")}</div>
-        <button class="add-btn" onclick="addToCart(${p.id})">
-          + Add to Cart
-        </button>
-      </div>
-    `).join("");
+function displayProducts() {
+
+    const search = document.getElementById("search")
+        .value.toLowerCase();
+
+    const grid = document.getElementById("productGrid");
+
+    const filtered = products.filter(product => {
+
+        const matchesCategory =
+            selectedCategory === "All" ||
+            product.category === selectedCategory;
+
+        const matchesSearch =
+            product.name.toLowerCase().includes(search) ||
+            product.category.toLowerCase().includes(search);
+
+        return matchesCategory && matchesSearch;
+    });
+
+    grid.innerHTML = "";
+
+    if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty">No products found.</div>`;
+        return;
+    }
+
+    filtered.forEach(product => {
+
+        const card = document.createElement("div");
+        card.className = "product";
+
+        card.innerHTML = `
+            <img src="${product.image}" alt="${product.name}">
+            <div class="product-info">
+                <h3>${product.name}</h3>
+                <p>${product.category}</p>
+                <div class="price">${product.price}</div>
+                <a class="order-btn"
+                   href="https://wa.me/919876543210?text=${encodeURIComponent('Hello, I want to enquire about ' + product.name)}"
+                   target="_blank">
+                   Enquire on WhatsApp
+                </a>
+            </div>
+        `;
+
+        grid.appendChild(card);
+    });
 }
 
-function addToCart(id) {
-  let item = cart.find(p => p.id === id);
+function filterCategory(category, button) {
 
-  if(item) {
-    item.qty++;
-  } else {
-    let product = products.find(p => p.id === id);
-    cart.push({...product, qty: 1});
-  }
+    selectedCategory = category;
 
-  updateCart();
+    document.querySelectorAll(".categories button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    displayProducts();
 }
 
-function changeQty(id, change) {
-  let item = cart.find(p => p.id === id);
-  if(!item) return;
+displayProducts();
 
-  item.qty += change;
-
-  if(item.qty <= 0) {
-    cart = cart.filter(p => p.id !== id);
-  }
-
-  updateCart();
-}
-
-function updateCart() {
-  let cartItems = document.getElementById("cartItems");
-  let total = 0;
-  let count = 0;
-
-  if(cart.length === 0) {
-    cartItems.innerHTML = "Your cart is empty.";
-  } else {
-    cartItems.innerHTML = cart.map(item => {
-      total += item.price * item.qty;
-      count += item.qty;
-
-      return `
-        <div class="cart-item">
-          <div>
-            <b>${item.name}</b><br>
-            ₹${item.price} × ${item.qty}
-          </div>
-          <div class="qty">
-            <button onclick="changeQty(${item.id}, -1)">−</button>
-            ${item.qty}
-            <button onclick="changeQty(${item.id}, 1)">+</button>
-          </div>
-        </div>
-      `;
-    }).join("");
-  }
-
-  document.getElementById("total").innerText =
-    total.toLocaleString("en-IN");
-
-  document.getElementById("cartCount").innerText = count;
-}
-
-function checkout() {
-  if(cart.length === 0) {
-    alert("Please add products to your cart!");
-    return;
-  }
-
-  let message = "Hello Atchaya Traders! I want to order:\n\n";
-
-  cart.forEach(item => {
-    message += `${item.name} - ${item.qty} x Rs.${item.price} = Rs.${item.qty * item.price}\n`;
-  });
-
-  let total = cart.reduce(
-    (sum, item) => sum + item.price * item.qty, 0
-  );
-
-  message += `\nTotal Amount: Rs.${total}`;
-
-  // Replace with your WhatsApp number, including country code
-  let phone = "91XXXXXXXXXX";
-
-  window.open(
-    "https://wa.me/" + phone + "?text=" +
-    encodeURIComponent(message),
-    "_blank"
-  );
-}
-
-showProducts();
 </script>
 
 </body>
